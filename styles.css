@@ -1,0 +1,431 @@
+@font-face {
+    font-family: 'headline';
+    src: url('fonts/t2.woff2');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'round';
+    src: url('fonts/SF-Pro-Rounded-Bold.woff2');
+    font-weight: bold;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'round';
+    src: url('fonts/SF-Pro-Rounded-Medium.woff2');
+    font-weight: 500;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'letter';
+    src: url('fonts/SonoVariable.woff2');
+    font-weight: normal;
+    font-style: normal;
+}
+
+#toggle-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    outline: none; 
+    -webkit-tap-highlight-color: transparent;
+}
+
+#btn-icon {
+    filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.3));
+    transition: transform 0.2s ease;
+}
+
+#btn-icon:hover {
+    transform: scale(1.1);
+}
+
+body {
+    background-image: url('./images/bg2.webp');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    background-color: #cccccc; 
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: sans-serif;
+}
+
+.center-top {
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    margin: 0;
+    white-space: nowrap;
+}
+
+@keyframes sway {
+    0% { transform: rotate(-3deg) translateY(0); }
+    50% { transform: rotate(3deg) translateY(-15px); }
+    100% { transform: rotate(-3deg) translateY(0); }
+}
+
+.frutiger-aero-sway span {
+    display: inline-block;
+    font-family: 'headline';
+    letter-spacing: 5px;
+    font-size: 112px;
+    position: relative;
+    transform: rotate(-3deg) translateY(0); 
+    animation: sway 4s ease-in-out infinite;
+    transform-origin: bottom center;
+    background: linear-gradient(to bottom, #6c727a 0%, #efd6d8bd 60%, #d01b1b 100%, #b09396 60%, #1e40af 100%);
+    background-clip: text;
+    color:rgba(251, 114, 139, 0.304);
+    text-shadow: 0px 4px 8px rgba(227, 19, 116, 0.345);
+}
+
+.frutiger-aero-sway span::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    -webkit-text-stroke: 0px #ffffff;
+    background: linear-gradient(180deg, rgba(235, 18, 18, 0.1) 50%, rgba(255, 255, 255, 0.1) 45%, transparent 50%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transform: translateY(-1px);
+    z-index: 2;
+}
+
+#petal-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1; 
+    overflow: hidden;
+}
+
+.petal {
+    position: absolute;
+    background-size: contain;
+    background-repeat: no-repeat;
+    top: -10vh;
+    animation: fall 8s linear infinite, petalSway 4s ease-in-out infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(0vh); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(110vh); opacity: 0; }
+}
+
+@keyframes petalSway {
+    0%, 100% { margin-left: 30px; rotate: 10deg; }
+    50% { margin-left: 50px; rotate: 25deg; }
+}
+
+#game-arena {
+    width: 1280px; 
+    height: 720px;
+    background-size: cover;
+    position: relative;
+    overflow: hidden;
+}
+
+.interactable {
+    position: absolute;
+    cursor: pointer;
+    transition: filter 0.2s;
+    z-index: 4;
+    filter: drop-shadow(0px 6px 8px #dd0d5669)
+}
+
+.interactable:hover {
+    filter: drop-shadow(0px 6px 8px #dd0d5669) brightness(1.2); 
+}
+
+#cat {
+    bottom: 20px;
+    right: 20px;
+    width: 200px;
+    position: fixed;
+}
+
+#cake {
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px;
+}
+
+#toast-container {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10000; 
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.toast {
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    border: 1px solid #ffb7c5; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 14px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    animation: slideUp 0.3s ease-out, fadeOut 0.5s 2.5s forwards;
+    pointer-events: none; 
+}
+
+@keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeOut {
+    to { opacity: 0; visibility: hidden; }
+}
+
+#knife{
+    transform: translate(-50%, -50%);
+    filter: drop-shadow(0px 6px 8px #dd0d5669);
+    will-change: left, top;
+}
+
+#cat, #cake {
+    transition: opacity 1.3s ease-in-out, visibility 1.3s;
+    opacity: 1;
+    visibility: visible;
+}
+
+#headt {
+    transition: top 1.5s
+}
+
+.pull-up{
+    top: -85px;
+}
+
+#final-message {
+    position: absolute;
+    top: 26%;      
+    left: 17%;        
+    transform: none;  
+    text-align: left; 
+    max-width: 70%;   
+    font-family: 'letter';
+    font-size: 22px;
+    color: #c1254c;
+    line-height: 1.6; 
+    pointer-events: none;
+    text-shadow: 2px 2px 4px #dd0d5669;
+    transition: opacity 1s ease-in-out, visibility 1s;
+    opacity: 1; 
+    z-index: 100;
+    font-weight: bold;
+}
+
+/* --- HORIZONTAL CALENDAR STYLES --- */
+#calendar-section {
+    position: absolute; 
+    top: 56%; 
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90vw; /* Wide enough to show scrolling */
+    max-width: 3000px;
+    background: rgba(255, 255, 255, 0.2); /* Frosted glass wrapper */
+    backdrop-filter: blur(10px);
+    padding: 30px 10px 10px;
+    border-radius: 20px;
+    z-index: 20;
+    transition: opacity 1s ease;
+    opacity: 0;
+    pointer-events: none; 
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+#calendar-section.fade-in {
+    opacity: 1 !important;
+    pointer-events: auto; /* Re-enable clicks once visible */
+}
+
+#calendar-wrapper {
+    display: flex;
+    gap: 40px;
+    overflow-x: auto; /* Allows horizontal scrolling */
+    padding: 10px 30px 20px;
+    scroll-behavior: smooth;
+    
+    /* Custom Scrollbar for a clean aesthetic */
+    scrollbar-width: thin;
+    scrollbar-color: #ffb7c5 transparent;
+}
+
+#calendar-wrapper::-webkit-scrollbar {
+    height: 10px;
+}
+#calendar-wrapper::-webkit-scrollbar-thumb {
+    background: #ffb7c5;
+    border-radius: 5px;
+}
+
+.month-container {
+    min-width: 340px; /* Forces months to sit side-by-side */
+    flex-shrink: 0;
+    text-align: center;
+}
+
+.month-label {
+    font-family: 'round';
+    color: #c1254c;
+    font-size: 32px;
+    margin-bottom: 20px;
+    margin-top: 0;
+    text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.5);
+}
+
+.calendar-grid {
+    display: grid; 
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px; 
+}
+
+.day {
+    width: 40px; 
+    height: 40px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    border-radius: 8px; 
+    font-family: 'round', sans-serif;
+    font-weight: 500;
+    color: #555;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    
+    /* THE FIX 1: Be specific. Only transition the things that actually change */
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    
+    /* THE FIX 2: Hardware Acceleration (Forces the GPU to handle the rendering smoothly) */
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-font-smoothing: antialiased;
+    will-change: background-color, color, transform; 
+}
+/* Base state for days before the scanner hits them */
+.unscanned {
+    background: rgba(255, 255, 255, 0.4);
+    color: rgba(85, 85, 85, 0.2); /* Faint text */
+}
+
+/* Scanned state */
+.highlight { 
+    background: #ffb7c5; 
+    color: white; 
+    
+    /* THE FIX: Snap background instantly to stop flicker, but keep scale/shadow smooth! */
+    transition: background-color 0s, color 0s, transform 0.3s ease, box-shadow 0.3s ease !important; 
+}
+
+.special-date { 
+    background: #ff4d6d; 
+    color: white; 
+    font-weight: bold; 
+    box-shadow: 0 0 12px #ff4d6d; 
+    cursor: pointer;
+    
+    /* THE FIX 2: Ensure the special dates specifically get their smooth hover back */
+    transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+.special-date:hover {
+    transform: scale(1.15); 
+    box-shadow: 0 0 20px #ff4d6d; 
+    z-index: 10; 
+    position: relative; 
+}
+
+/* The 'Click Me' Animation */
+@keyframes pulse-glow {
+    0% { transform: scale(1); box-shadow: 0 0 10px #ff4d6d; }
+    50% { transform: scale(1.2); box-shadow: 0 0 25px #ff4d6d, 0 0 15px #fff; }
+    100% { transform: scale(1); box-shadow: 0 0 10px #ff4d6d; }
+}
+
+.pulse-highlight {
+    animation: pulse-glow 1.5s infinite;
+    z-index: 5;
+    position: relative;
+}
+
+/* --- MODAL STYLES --- */
+#modal-overlay {
+    position: fixed; 
+    inset: 0; 
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(8px); 
+    display: flex;
+    justify-content: center; 
+    align-items: center; 
+    z-index: 30000;
+    cursor: pointer; 
+}
+
+#modal-content {
+    background: white; 
+    padding: 30px; 
+    border-radius: 15px;
+    max-width: 600px; 
+    text-align: left; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    font-family: 'letter', sans-serif;
+    color: #333;
+    cursor: default; /* So text selection feels normal */
+}
+
+.modal-images {
+    display: flex; 
+    gap: 10px; 
+    margin-top: 20px; 
+    overflow-x: auto;
+}
+
+.modal-images img {
+    height: 200px; 
+    border-radius: 8px; 
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+}
+
+.click-to-continue {
+    text-align: center;
+    font-size: 14px;
+    color: #888;
+    margin-top: 20px;
+    font-style: italic;
+}
+
+.hidden { display: none !important; }
+.fade-out { opacity: 0 !important; visibility: hidden !important; }
+.fade-in { opacity: 1 !important; }

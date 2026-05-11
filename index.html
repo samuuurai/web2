@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="preload" href="./images/bg2.webp" as="image">
+        <link rel="preload" href="./images/start_cat.webp" as="image">
+        <link rel="preload" href="./fonts/SonoVariable.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="preload" href="./audio/bgm.ogg" as="audio">
+        <link rel="preload" href="./fonts/t2.woff2" as="font/woff2">
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>date directory</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+        <audio id="bg-music" loop>
+            <source src="./audio/bgm.ogg" preload="auto" type="audio/ogg; codecs=opus">
+        </audio>
+        
+        <button id="toggle-btn">
+            <img id="btn-icon" src="./images/play.webp" alt="Play" style="width: 40px; height: 40px;">
+        </button>
+        
+        <h1 id="headt" class="center-top frutiger-aero-sway">Happy Anniversary</h1> 
+        
+        <div id="game-arena">
+            <img src="./images/start_cat.webp" id="cat" class="interactable">
+            <img src="./images/cake_whole.webp" id="cake" class="interactable">
+        </div>
+        
+        <img src="knife.png" id="knife" style="position:fixed; width: 250px; pointer-events:none; display:none; z-index: 5;">
+        <p id="final-message"></p> 
+        
+        <div id="calendar-section" class="hidden">
+            <div id="calendar-wrapper">
+                </div>
+        </div>
+
+        <div id="modal-overlay" class="hidden" onclick="resumeTimeline()">
+            <div id="modal-content" onclick="event.stopPropagation()">
+                <div id="modal-body"></div>
+                <p class="click-to-continue">(Click anywhere outside this box to continue)</p>
+            </div>
+        </div>
+
+        <div id="petal-container"></div>
+        <div id="toast-container"></div>
+        
+        <script src="script.js"></script>
+    </body>
+</html>
